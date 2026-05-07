@@ -17,11 +17,11 @@ class CheckoutPage extends BasePage {
   }
 
   async enterPaymentDetails(details) {
-    await this.enterValue(this.name, details.name);
-    await this.enterValue(this.cardNumber, details.card);
-    await this.enterValue(this.cvc, details.cvc);
-    await this.enterValue(this.expiryMonth, details.month);
-    await this.enterValue(this.expiryYear, details.year);
+    await this.enterValue(this.name, details.Name);
+    await this.enterValue(this.cardNumber, details.CardNumber);
+    await this.enterValue(this.cvc, details.CVC);
+    await this.enterValue(this.expiryMonth, details.ExpiryMonth);
+    await this.enterValue(this.expiryYear, details.ExpiryYear);
   }
 
   async confirmOrder() {

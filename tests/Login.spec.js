@@ -1,21 +1,16 @@
 const { test, expect } = require('../fixtures');
 const Helper = require('../util/Helper');
 
-const users = Helper.readExcel('../Project/util/testData/DataFile.xlsx');
-console.log(users);
+const user = Helper.readExcel('../Project/util/testData/DataFile.xlsx','Login');
+
 test.describe('Login Functionality', () => {
 
-  for(const data of users)
-    {
-console.log(data.Email);
-test(`valid Login : ${data.Email}`, async ({homePage,loginPage }) => {
+test(`Valid Login : ${user[0].Email}`, async ({ loginPage }) => {
 
-   await homePage.goToLoginPage();
-   await loginPage.login(data.Email, data.Password);
+   await loginPage.login(user[0]);
 
    await expect(loginPage.page.locator('a:has-text("Logged in as")')).toBeVisible();
    
 });
-}
 });
 

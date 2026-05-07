@@ -1,8 +1,10 @@
-const { test, expect } = require('../fixtures/baseTest');
+const { test, expect } = require('../fixtures');
 const ProductPage = require('../pages/ProductPage');
 const CartPage = require('../pages/CartPage');
 const CheckoutPage = require('../pages/CheckoutPage');
-const data = require('../utils/testData');
+const Helper = require('../util/Helper');
+
+const payments = Helper.readExcel('../Project/util/testData/DataFile.xlsx','Payments');
 
 test.describe('Checkout Functionality', () => {
 
@@ -19,7 +21,7 @@ test.describe('Checkout Functionality', () => {
     await cart.proceedToCheckout();
     await checkout.placeOrder();
 
-    await checkout.fillPayment(data.payment);
+    await checkout.enterPaymentDetails(payments[0]);
     await checkout.confirmOrder();
 
     await expect(loggedInPage.locator('text=Congratulations')).toBeVisible();

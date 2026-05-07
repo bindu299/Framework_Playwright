@@ -12,12 +12,10 @@ const test = base.test.extend({
     await use(process.env.BASE_URL);
   },
 
-  homePage: async ({ loggedInPage }, use) => {
-    await use(new HomePage(loggedInPage));
-  },
-
+  // Logged-in Page (used in only in Login.spec.js file and read data from excel)
   loginPage: async ({ page }, use) => {
     await page.goto('/');
+    await page.click('a[href="/login"]');
     await use(new LoginPage(page));
   },
 
@@ -28,12 +26,16 @@ const test = base.test.extend({
     const loginPage = new LoginPage(page);
 
     await page.click('a[href="/login"]');
-    await loginPage.login(
+    await loginPage.loginFixture(
       process.env.USER_EMAIL,
       process.env.USER_PASSWORD
     );
 
     await use(page);
+  },
+
+   homePage: async ({ loggedInPage }, use) => {
+    await use(new HomePage(loggedInPage));
   },
 
   productPage: async ({ page }, use) => {
